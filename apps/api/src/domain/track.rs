@@ -95,7 +95,7 @@ fn to_path(locations: &[Location]) -> Vec<TrackPoint> {
             Some((date, location.x?, location.y?))
         })
         .collect();
-    samples.sort_by(|a, b| a.0.cmp(&b.0));
+    samples.sort_by_key(|sample| sample.0);
     samples
         .into_iter()
         .map(|(_, x, y)| TrackPoint { x, y })
@@ -124,7 +124,7 @@ fn build_drs_segments(locations: &[Location], car: &[CarData]) -> Vec<Vec<usize>
     if stamps.is_empty() {
         return Vec::new();
     }
-    stamps.sort_by(|a, b| a.0.cmp(&b.0));
+    stamps.sort_by_key(|stamp| stamp.0);
     let times: Vec<DateTime<Utc>> = stamps.iter().map(|(date, _)| *date).collect();
 
     let mut indices = BTreeSet::new();
@@ -204,7 +204,7 @@ fn build_cars(
         }
     }
     for samples in positions_by_driver.values_mut() {
-        samples.sort_by(|a, b| a.0.cmp(&b.0));
+        samples.sort_by_key(|sample| sample.0);
     }
 
     let mut cars = Vec::new();

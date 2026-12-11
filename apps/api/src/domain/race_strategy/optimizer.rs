@@ -514,7 +514,7 @@ fn neutral_windows(
             })
             .collect();
     }
-    timeline.sort_by(|a, b| a.0.cmp(&b.0));
+    timeline.sort_by_key(|entry| entry.0);
 
     let infer_lap = |date: &str| -> i32 {
         let Some(date) = parse_date(date) else {
